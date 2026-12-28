@@ -325,6 +325,7 @@ function isLowQualityOrSpamVideo(video) {
   if (!title || title.length < 10) return 'short-title';
   if (/[\u200B-\u200D\uFEFF]/.test(title)) return 'zero-width-spam';
   if (/\b(chaturbate|stripchat|bongacams|camsoda|cam4|myfreecams|livejasmin|cb live)\b/i.test(`${title} ${tagsText}`)) return 'cam-brand';
+  if (/webcam\s*room|(?:\*new\*|new!+)\s+.*webcam/i.test(title)) return 'dmca-webcam-spam';
   if (/^\s*[\p{L}\p{N}._\-@]{2,36}\s+(?:20\d{2}[-_\s./]\d{2}[-_\s./]\d{2}|\d{2}[-/.]\d{2}[-/.]20\d{2})(?:\s|$|T)/iu.test(title)) return 'cam-date';
   if (/^(?:BB\d+|HDR[A-Z0-9]+|[_A-Z0-9-]{4,14}|\d{6,}[a-z]?|link|thot|caty|chacha|goddess)$/i.test(title)) return 'bare-code';
   if (/\b(?:see everything at|watch more at|netlify\.app|ex vporn|porn one)\b/i.test(title)) return 'linkbait';
@@ -1303,6 +1304,12 @@ async function admitDiscoveryVideo(rawVideo, removedIds, preferredActor = null, 
     return false;
   }
 
+  // Avoid admitting brand-new uploads (< 48h old) which have the highest upstream DMCA takedown rate.
+  const addedAtMs = Date.parse(getPublicationDate(video) || '');
+  if (Number.isFinite(addedAtMs) && Date.now() - addedAtMs < 48 * 3600 * 1000) {
+    return false;
+  }
+
   if (indexedVideoCount >= MAX_SITEMAP_VIDEOS) return false;
 
   // ---> AI Curation Tembak Disini <---
@@ -1636,7 +1643,7 @@ async function run() {
     console.log(`Mengambil halaman ${i} s/d ${end}...`);
     for (let p = i; p <= end; p++) {
       batchPromises.push(
-        fetchJson(`${API_BASE}/video/search/?query=&per_page=${PER_PAGE}&page=${p}&order=latest`, `halaman API ${p}`).catch((e) => {
+        fetchJson(`${API_BASE}/video/search/?query=&per_page=${PER_PAGE}&page=${p}&order=top-weekly`, `halaman API ${p}`).catch((e) => {
           console.error(`[API] Gagal mengambil halaman ${p}: ${e.message}`);
           return null;
         })

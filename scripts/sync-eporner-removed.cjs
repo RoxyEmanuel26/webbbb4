@@ -11,6 +11,7 @@ const CONCURRENCY = Number.parseInt(process.env.SYNC_CONCURRENCY || '', 10) || 8
 const TIMEOUT_MS = 15000;
 const MAX_RETRIES = 3;
 const MAX_SAFE_PRUNE_RATIO = 0.4; // Safety breaker against upstream outage
+const DMCA_WEBCAM_SPAM_RE = /webcam\s*room|(?:\*new\*|new!+)\s+.*webcam/i;
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -48,6 +49,9 @@ async function checkThumbnailAlive(url) {
 }
 
 async function verifyVideoOnEporner(video) {
+  if (DMCA_WEBCAM_SPAM_RE.test(String(video?.title || ''))) {
+    return { status: 'dead', reason: 'dmca_webcam_spam' };
+  }
   const url = `${API_VIDEO_ID}?id=${encodeURIComponent(video.id)}&thumbsize=big&format=json`;
   for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
     try {

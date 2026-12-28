@@ -7,6 +7,8 @@ import "./VideoCard.css";
 
 const FAVORITES_KEY = "nicevx_favorites_v1";
 const SAVED_VIDEOS_KEY = "nicevx_saved_videos_v2";
+const EPORNER_ID_API = "https://www.eporner.com/api/v2/video/id/";
+const liveAvailabilityCache = new Map();
 const FORBIDDEN_REGEX =
   /\b(gay|shemale|tranny|ladyboy|ts|transsexual|transgender|boy|men|cock suck|cock sucking)\b/i;
 
@@ -36,6 +38,10 @@ const getThumbUrl = (item) => (typeof item === "string" ? item : item?.src || ""
 const VideoCard = ({ video, compact = false, priority = false }) => {
   const [thumbIdx, setThumbIdx] = useState(0);
   const [failedUrls, setFailedUrls] = useState(() => new Set());
+  const [liveThumbSrc, setLiveThumbSrc] = useState("");
+  const [isRemovedLive, setIsRemovedLive] = useState(
+    () => liveAvailabilityCache.get(video?.id)?.status === "removed"
+  );
   const [isScrubbing, setIsScrubbing] = useState(false);
   const [scrubPercent, setScrubPercent] = useState(0);
   const [saved, setSaved] = useState(false);
@@ -49,12 +55,53 @@ const VideoCard = ({ video, compact = false, priority = false }) => {
   });
   const activeThumb = getThumbUrl(thumbs[Math.min(thumbIdx, Math.max(0, thumbs.length - 1))]);
   const fallbackCandidates = [
+    liveThumbSrc,
     activeThumb,
     video.default_thumb?.src,
     video.thumbnail,
     ...thumbs.map(getThumbUrl),
   ].filter((url) => Boolean(url) && !failedUrls.has(url));
   const displayedSrc = fallbackCandidates[0] || "";
+
+  // Real-time self-healing & auto-hide when all thumbnail candidates 404 on a video.
+  useEffect(() => {
+    if (displayedSrc || !video?.id || isRemovedLive) return;
+    const cached = liveAvailabilityCache.get(video.id);
+    if (cached) {
+      if (cached.status === "removed") setIsRemovedLive(true);
+      else if (cached.thumb && !failedUrls.has(cached.thumb)) setLiveThumbSrc(cached.thumb);
+      return;
+    }
+
+    let cancelled = false;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 7000);
+
+    fetch(`${EPORNER_ID_API}?id=${encodeURIComponent(video.id)}&thumbsize=big&format=json`, {
+      signal: controller.signal,
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled || data === null) return;
+        if (!data || Array.isArray(data) || !data.id || !data.embed || !data.default_thumb?.src) {
+          liveAvailabilityCache.set(video.id, { status: "removed" });
+          setIsRemovedLive(true);
+          return;
+        }
+        liveAvailabilityCache.set(video.id, { status: "alive", thumb: data.default_thumb.src });
+        if (!failedUrls.has(data.default_thumb.src)) {
+          setLiveThumbSrc(data.default_thumb.src);
+        }
+      })
+      .catch(() => {})
+      .finally(() => clearTimeout(timer));
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [displayedSrc, video?.id, isRemovedLive, failedUrls]);
 
   const handleThumbError = () => {
     if (!displayedSrc) return;
@@ -192,6 +239,8 @@ const VideoCard = ({ video, compact = false, priority = false }) => {
     return kws[0] || "";
   };
   const primaryKeyword = getPrimaryKeyword();
+
+  if (isRemovedLive) return null;
 
   return (
     <article

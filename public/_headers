@@ -18,76 +18,76 @@
   Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
 
 /
-  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=180, s-maxage=1800, stale-while-revalidate=3600
 
 /video/*
-  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=180, s-maxage=1800, stale-while-revalidate=3600
 
 /cat/*
-  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=180, s-maxage=1800, stale-while-revalidate=3600
 
 /tag/*
-  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=180, s-maxage=1800, stale-while-revalidate=3600
 
 /cats
-  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=180, s-maxage=1800, stale-while-revalidate=3600
 
 /collections/*
-  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=180, s-maxage=1800, stale-while-revalidate=3600
 
 /collections
-  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=180, s-maxage=1800, stale-while-revalidate=3600
 
 /saved
-  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=180, s-maxage=1800, stale-while-revalidate=3600
 
 /trends/*
-  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=180, s-maxage=1800, stale-while-revalidate=3600
 
 /search
-  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=180, s-maxage=1800, stale-while-revalidate=3600
 
 /movies
-  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=180, s-maxage=1800, stale-while-revalidate=3600
 
 /pornstars
-  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=180, s-maxage=1800, stale-while-revalidate=3600
 
 /pornstar/*
-  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=180, s-maxage=1800, stale-while-revalidate=3600
 
 /about
-  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=180, s-maxage=1800, stale-while-revalidate=3600
 
 /best
-  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=180, s-maxage=1800, stale-while-revalidate=3600
 
 /best/*
-  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=180, s-maxage=1800, stale-while-revalidate=3600
 
 /de
-  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=180, s-maxage=1800, stale-while-revalidate=3600
 
 /de/*
-  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=180, s-maxage=1800, stale-while-revalidate=3600
 
 /fr
-  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=180, s-maxage=1800, stale-while-revalidate=3600
 
 /fr/*
-  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=180, s-maxage=1800, stale-while-revalidate=3600
 
 /es
-  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=180, s-maxage=1800, stale-while-revalidate=3600
 
 /es/*
-  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=180, s-maxage=1800, stale-while-revalidate=3600
 
 /it
-  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=180, s-maxage=1800, stale-while-revalidate=3600
 
 /it/*
-  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=180, s-maxage=1800, stale-while-revalidate=3600
 
 /feed.xml
   Content-Type: application/rss+xml; charset=utf-8
@@ -98,7 +98,7 @@
   Cache-Control: public, max-age=86400
 
 /random
-  Cache-Control: public, max-age=300, s-maxage=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=180, s-maxage=1800, stale-while-revalidate=3600
 
 /sitemap.xml
   Content-Type: application/xml; charset=utf-8
