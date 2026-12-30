@@ -18,37 +18,6 @@ import "../../pages/Pages.css";
 
 export const dynamicParams = false;
 
-const EU_PARTNER_HUBS = {
-  de: {
-    heading: "Partner 4K & HD Kataloge",
-    links: [
-      { href: "https://www.lusthub.my.id/de", label: "Kostenlose 4K & HD Pornos auf Deutsch", hrefLang: "de" },
-      { href: "https://www.lusthub.my.id/4k", label: "4K UHD & 60fps Video-Archiv" },
-    ],
-  },
-  fr: {
-    heading: "Catalogues Partenaires 4K & HD",
-    links: [
-      { href: "https://www.lusthub.my.id/fr", label: "Vidéos Porno 4K & HD Gratuites en Français", hrefLang: "fr" },
-      { href: "https://www.lusthub.my.id/4k", label: "Archives Vidéos 4K UHD" },
-    ],
-  },
-  es: {
-    heading: "Directorios Asociados 4K y HD",
-    links: [
-      { href: "https://www.lusthub.my.id/es", label: "Videos Porno 4K y HD Gratis en Español", hrefLang: "es" },
-      { href: "https://www.lusthub.my.id/4k", label: "Catálogo de Videos 4K UHD" },
-    ],
-  },
-  it: {
-    heading: "Cataloghi Partner 4K e HD",
-    links: [
-      { href: "https://www.lusthub.my.id/it", label: "Video Porno 4K e HD Gratis in Italiano", hrefLang: "it" },
-      { href: "https://www.lusthub.my.id/4k", label: "Archivio Video 4K UHD" },
-    ],
-  },
-};
-
 export function generateStaticParams() {
   return EU_LANGS.map((lang) => ({ lang }));
 }
@@ -243,31 +212,6 @@ export default async function LocalizedHomePage({ params }) {
           ))}
         </div>
       </section>
-
-      {/* Localized Partner 4K Hub */}
-      {EU_PARTNER_HUBS[lang] && (
-        <section className="home-discovery-collections" style={{ marginBottom: "2.25rem" }} aria-label={EU_PARTNER_HUBS[lang].heading}>
-          <div className="home-discovery-collections-header">
-            <span className="home-discovery-collections-title">
-              <Globe size={14} aria-hidden="true" /> {EU_PARTNER_HUBS[lang].heading}
-            </span>
-          </div>
-          <nav className="home-discovery-pills" aria-label={EU_PARTNER_HUBS[lang].heading}>
-            {EU_PARTNER_HUBS[lang].links.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                hrefLang={item.hrefLang}
-                className="home-discovery-pill"
-                target="_blank"
-                rel="noopener"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-        </section>
-      )}
 
       {/* Localized FAQ */}
       <section className="best-editorial-article" aria-labelledby="eu-faq-title">
