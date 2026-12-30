@@ -50,6 +50,21 @@ const EU_EDITIONS = [
   { code: "IT", label: "Italiano", href: "/it" },
 ];
 
+const PARTNER_CATALOGS = [
+  {
+    href: "https://www.lusthub.my.id/4k",
+    label: "Free 4K UHD Adult Videos",
+  },
+  {
+    href: "https://www.lusthub.my.id/pornstar",
+    label: "Verified Pornstar Archives",
+  },
+  {
+    href: "https://www.lusthub.my.id/categories",
+    label: "Browse 280+ HD Categories",
+  },
+];
+
 function getLatestHomepageVideos(limit = 36) {
   return getCatalogVideos()
     .filter(
@@ -309,6 +324,28 @@ export default function Home() {
                 </Link>
               ))}
             </div>
+          </div>
+
+          {/* Partner 4K & Performer Directories */}
+          <div className="home-discovery-collections" style={{ marginTop: "1.15rem" }}>
+            <div className="home-discovery-collections-header">
+              <span className="home-discovery-collections-title">
+                <Globe size={14} aria-hidden="true" /> Partner 4K &amp; Performer Directories
+              </span>
+            </div>
+            <nav className="home-discovery-pills" aria-label="Partner 4K video directories">
+              {PARTNER_CATALOGS.map((partner) => (
+                <a
+                  key={partner.href}
+                  href={partner.href}
+                  className="home-discovery-pill"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  {partner.label}
+                </a>
+              ))}
+            </nav>
           </div>
         </section>
       </div>
