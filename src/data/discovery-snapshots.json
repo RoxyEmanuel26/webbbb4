@@ -48221,64 +48221,6 @@
         "availability": "available"
       }
     ],
-    "8UG7Eg6G6mQ": [
-      {
-        "date": "2026-12-18",
-        "views": 8408,
-        "rating": 5,
-        "category": "cosplay",
-        "availability": "available"
-      },
-      {
-        "date": "2026-12-19",
-        "views": 8541,
-        "rating": 5,
-        "category": "cosplay",
-        "availability": "available"
-      },
-      {
-        "date": "2026-12-20",
-        "views": 8680,
-        "rating": 5,
-        "category": "cosplay",
-        "availability": "available"
-      },
-      {
-        "date": "2026-12-22",
-        "views": 8990,
-        "rating": 5,
-        "category": "cosplay",
-        "availability": "available"
-      },
-      {
-        "date": "2026-12-23",
-        "views": 9115,
-        "rating": 5,
-        "category": "cosplay",
-        "availability": "available"
-      },
-      {
-        "date": "2026-12-25",
-        "views": 9423,
-        "rating": 5,
-        "category": "cosplay",
-        "availability": "available"
-      },
-      {
-        "date": "2026-12-27",
-        "views": 9761,
-        "rating": 5,
-        "category": "cosplay",
-        "availability": "available"
-      },
-      {
-        "date": "2026-12-30",
-        "views": 10108,
-        "rating": 5,
-        "category": "cosplay",
-        "availability": "available"
-      }
-    ],
     "6ATWK7C9XV6": [
       {
         "date": "2026-12-18",
@@ -82035,64 +81977,6 @@
         "availability": "available"
       }
     ],
-    "xOEVVrdlSXr": [
-      {
-        "date": "2026-12-18",
-        "views": 366,
-        "rating": 3.75,
-        "category": "teen",
-        "availability": "available"
-      },
-      {
-        "date": "2026-12-19",
-        "views": 424,
-        "rating": 3.75,
-        "category": "teen",
-        "availability": "available"
-      },
-      {
-        "date": "2026-12-20",
-        "views": 641,
-        "rating": 4,
-        "category": "teen",
-        "availability": "available"
-      },
-      {
-        "date": "2026-12-22",
-        "views": 907,
-        "rating": 4.29,
-        "category": "teen",
-        "availability": "available"
-      },
-      {
-        "date": "2026-12-23",
-        "views": 981,
-        "rating": 4.38,
-        "category": "teen",
-        "availability": "available"
-      },
-      {
-        "date": "2026-12-25",
-        "views": 1130,
-        "rating": 4.5,
-        "category": "teen",
-        "availability": "available"
-      },
-      {
-        "date": "2026-12-27",
-        "views": 1224,
-        "rating": 4.5,
-        "category": "teen",
-        "availability": "available"
-      },
-      {
-        "date": "2026-12-30",
-        "views": 1371,
-        "rating": 4.5,
-        "category": "teen",
-        "availability": "available"
-      }
-    ],
     "FqcrAl4vjJx": [
       {
         "date": "2026-12-18",
@@ -92243,5 +92127,5 @@
       }
     ]
   },
-  "updatedAt": "2027-01-01T20:26:25.730Z"
+  "updatedAt": "2027-01-02T07:01:01.367Z"
 }
